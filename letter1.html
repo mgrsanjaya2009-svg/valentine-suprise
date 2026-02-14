@@ -1,0 +1,190 @@
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>Valentine Fun</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        background: linear-gradient(135deg, #1b72eb, #f41e53);
+        font-family: "Monotype Corsiva", cursive;
+        padding-left: 80px;
+        position: relative;
+      }
+
+      h1 {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 48px;
+        color: #c2185b;
+        text-shadow: 2px 2px 10px rgba(255, 105, 180, 0.6);
+      }
+
+      .container {
+        width: 45%;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transform: rotate(-4deg);
+        align-items: center;
+      }
+
+      .container p {
+        font-size: 30px;
+        color: #5a2a6f;
+        line-height: 1.8;
+      }
+
+      .side-image {
+        position: absolute;
+        right: 100px;
+        width: 250px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      }
+
+      .start button {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 20px;
+        background-color: rgb(255, 192, 245);
+        width: 120px;
+        height: 45px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+
+      .start button:hover {
+        background-color: #ff99e0;
+      }
+
+      /* Popup hidden initially */
+      .last {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255,255,255,0.9);
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        z-index: 999;
+        width: 400px;
+      }
+
+      .last p {
+        font-size: 26px;
+        color: #c2185b;
+        margin-bottom: 20px;
+      }
+
+      .last button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        margin: 0 15px;
+        transition: all 0.2s ease;
+      }
+
+      .last .yes {
+        background-color: #ff4a91;
+        color: white;
+      }
+
+      .last .yes:hover {
+        background-color: #ff1f6f;
+      }
+
+      .last .no {
+        background-color: #888;
+        color: white;
+        position: relative;
+      }
+
+      .last img {
+        display: none;
+        margin-top: 20px;
+        width: 200px;
+        border-radius: 15px;
+      }
+      .gif{
+        width: 500px;
+       border-radius: 20px;
+    
+       border-color: rgb(183, 45, 45);
+    
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <h1>Happy Valentine’s Day 💖</h1>
+
+    <div class="container">
+      <p>
+      Happy valentines's day Sandhu yesplai ko valentine's day ali kasto missing feel vairako xa actually tmi missing vairako xa re k ><. TBH yo sangai ekdam lucky feel ni vairako xa, ig this is the 2nd time wishing you valentine's day main gari yo generationma. surumata ekdam thankful xu tmi bata for your all care and support.Every moment with you feels like a beautiful dream I never want to wake up from. just to remind you tmi mero lifema precious part ko rupa raheko xau and I promise you to cheris and make you feel as special as you truly are today and always. I LOVED YOU AND WILL BE LOVING YOU FOREVER💖🌹.
+      </p>
+    </div>
+
+    <img src="simg.jpg" class="side-image">
+
+    <div class="start">+
+      <button id="atLastBtn">AT LAST</button>
+    </div>
+
+    <!-- Popup -->
+    <div class="last" id="popup">
+  
+      <p>WILL YOU BE MINE VALENTINE??</p>
+      <img id="valentineGif" src="yeah.gif" alt="valentine gif" class="gif">
+      <br><br><br><br><br>  
+      <button class="yes">YES</button>
+      <button class="no">NO</button>
+    </div>
+
+    <script>
+      const atLastBtn = document.getElementById("atLastBtn");
+      const popup = document.getElementById("popup");
+      const yesBtn = popup.querySelector(".yes");
+      const noBtn = popup.querySelector(".no");
+      const gif = document.getElementById("valentineGif");
+
+      // Show popup when AT LAST is clicked
+      atLastBtn.onclick = () => {
+        popup.style.display = "block";
+      }
+
+      // Make No button dodge cursor
+      noBtn.addEventListener("mouseenter", () => {
+        const x = Math.floor(Math.random() * 120) - 60; // left/right
+        const y = Math.floor(Math.random() * 80) - 40;  // up/down
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      // Yes button clicked
+      yesBtn.addEventListener("click", () => {
+        gif.style.display = "block";
+        const p = document.createElement("p");
+        p.textContent = "Yeahhhhh!!! 💖 I knew that..";
+        popup.appendChild(p);
+        yesBtn.disabled = true;  // optional: prevent multiple clicks
+      });
+    </script>
+
+  </body>
+  </html>

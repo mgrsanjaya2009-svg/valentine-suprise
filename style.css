@@ -1,0 +1,46 @@
+body{
+    margin: 0;
+  height: 100vh;
+  background-image: url("background.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  
+
+}
+.gif{
+    width: 300px;
+    border-radius: 20px;
+    
+    border-color: rgb(183, 45, 45);
+}
+.h1{
+    width: 300px;
+    padding: 60px;
+    background-color: pink;
+    border-radius: 20px;
+    text-align: center;
+    
+
+    
+}
+h1{
+    color: aqua;
+    font-size: 32px;
+    font-family: 'Courier New', Courier, monospace;
+    font-style: bold;
+    border-radius: 20px;
+}
+.link{
+    border-radius: 20px;
+    background-color: rgb(255, 192, 245);
+    width: 100px;
+    height: 40px;
+   
+}
+
+
+
